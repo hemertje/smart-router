@@ -6,7 +6,7 @@ metadata:
   author: smart-router
   version: "1.0"
   category: context
-  compatibility: Smart Router VS Code Extension
+  compatibility: Smart Router Cursor Extension (VS Code–compatible)
 ---
 
 # Context Engineering Specialist

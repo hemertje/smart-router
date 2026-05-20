@@ -9,8 +9,8 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    var _ = { label: 0, sent: function () { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
+    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function () { return this; }), g;
     function verb(n) { return function (v) { return step([n, v]); }; }
     function step(op) {
         if (f) throw new TypeError("Generator is already executing.");
@@ -32,72 +32,126 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
             }
             op = body.call(thisArg, _);
         } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
-        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+        if (op[0] & 5) throw t[1]; return { value: op[0] ? op[1] : void 0, done: true };
     }
 };
-exports.__esModule = true;
+Object.defineProperty(exports, "__esModule", { value: true });
 exports.OpenRouterClient = void 0;
-var axios_1 = require("axios");
+var https = require("https");
 var OpenRouterClient = /** @class */ (function () {
     function OpenRouterClient(apiKey) {
-        this.baseUrl = 'https://openrouter.ai/api/v1';
         this.apiKey = apiKey;
+        this.baseUrl = 'https://openrouter.ai/api/v1';
     }
+    OpenRouterClient.prototype.httpsRequest = function (method, path, body, extraHeaders) {
+        var _this = this;
+        return new Promise(function (resolve, reject) {
+            var data = body ? JSON.stringify(body) : undefined;
+            var options = {
+                hostname: 'openrouter.ai',
+                port: 443,
+                path: path,
+                method: method,
+                headers: {
+                    'Authorization': "Bearer ".concat(_this.apiKey),
+                    'Content-Type': 'application/json',
+                    'HTTP-Referer': 'https://github.com/hemertje/HECO',
+                    'X-Title': 'Smart Router Extension'
+                }
+            };
+            if (data) {
+                options.headers['Content-Length'] = Buffer.byteLength(data);
+            }
+            if (extraHeaders) {
+                Object.assign(options.headers, extraHeaders);
+            }
+            var req = https.request(options, function (res) {
+                var raw = '';
+                res.on('data', function (chunk) { return raw += chunk; });
+                res.on('end', function () {
+                    try {
+                        var parsed = JSON.parse(raw);
+                        if (res.statusCode && res.statusCode >= 400) {
+                            reject(new Error((parsed === null || parsed === void 0 ? void 0 : parsed.error) ? parsed.error.message : "HTTP ".concat(res.statusCode)));
+                        }
+                        else {
+                            resolve(parsed);
+                        }
+                    }
+                    catch (_a) {
+                        resolve(raw);
+                    }
+                });
+            });
+            req.on('error', reject);
+            req.setTimeout(30000, function () { return req.destroy(new Error('Request timeout')); });
+            if (data) {
+                req.write(data);
+            }
+            req.end();
+        });
+    };
     OpenRouterClient.prototype.complete = function (model, messages, options) {
-        var _a, _b, _c, _d;
         if (options === void 0) { options = {}; }
         return __awaiter(this, void 0, void 0, function () {
-            var response, error_1;
-            return __generator(this, function (_e) {
-                switch (_e.label) {
+            var result, error_1;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
                     case 0:
-                        _e.trys.push([0, 2, , 3]);
-                        return [4 /*yield*/, axios_1["default"].post("".concat(this.baseUrl, "/chat/completions"), {
-                                model: model,
-                                messages: messages,
-                                max_tokens: options.max_tokens || 4096,
-                                temperature: options.temperature || 0.7,
-                                stream: options.stream || false
-                            }, {
-                                headers: {
-                                    'Authorization': "Bearer ".concat(this.apiKey),
-                                    'Content-Type': 'application/json',
-                                    'HTTP-Referer': 'https://github.com/hemertje/HECO',
-                                    'X-Title': 'Smart Router Extension'
-                                }
-                            })];
+                        _a.trys.push([0, 2, , 3]);
+                        return [4 /*yield*/, this.httpsRequest('POST', '/api/v1/chat/completions', {
+                            model: model,
+                            messages: messages,
+                            max_tokens: options.max_tokens || 4096,
+                            temperature: options.temperature || 0.7,
+                            stream: options.stream || false
+                        })];
                     case 1:
-                        response = _e.sent();
-                        return [2 /*return*/, response.data];
+                        result = _a.sent();
+                        return [2 /*return*/, result];
                     case 2:
-                        error_1 = _e.sent();
-                        console.error('OpenRouter API error:', ((_a = error_1.response) === null || _a === void 0 ? void 0 : _a.data) || error_1.message);
-                        throw new Error("OpenRouter API error: ".concat(((_d = (_c = (_b = error_1.response) === null || _b === void 0 ? void 0 : _b.data) === null || _c === void 0 ? void 0 : _c.error) === null || _d === void 0 ? void 0 : _d.message) || error_1.message));
+                        error_1 = _a.sent();
+                        throw new Error("OpenRouter API error: ".concat(error_1.message));
+                    case 3: return [2 /*return*/];
+                }
+            });
+        });
+    };
+    OpenRouterClient.prototype.listModels = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var result, error_2;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        _a.trys.push([0, 2, , 3]);
+                        return [4 /*yield*/, this.httpsRequest('GET', '/api/v1/models')];
+                    case 1:
+                        result = _a.sent();
+                        return [2 /*return*/, (result === null || result === void 0 ? void 0 : result.data) || []].map(function (m) { return m.id; });
+                    case 2:
+                        error_2 = _a.sent();
+                        console.error('List models error:', error_2.message);
+                        return [2 /*return*/, []];
                     case 3: return [2 /*return*/];
                 }
             });
         });
     };
     OpenRouterClient.prototype.getModelInfo = function (model) {
-        var _a;
         return __awaiter(this, void 0, void 0, function () {
-            var response, error_2;
-            return __generator(this, function (_b) {
-                switch (_b.label) {
+            var result, models, error_3;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
                     case 0:
-                        _b.trys.push([0, 2, , 3]);
-                        return [4 /*yield*/, axios_1["default"].get("".concat(this.baseUrl, "/model"), {
-                                headers: {
-                                    'Authorization': "Bearer ".concat(this.apiKey)
-                                },
-                                params: { model: model }
-                            })];
+                        _a.trys.push([0, 2, , 3]);
+                        return [4 /*yield*/, this.httpsRequest('GET', '/api/v1/models')];
                     case 1:
-                        response = _b.sent();
-                        return [2 /*return*/, response.data];
+                        result = _a.sent();
+                        models = (result === null || result === void 0 ? void 0 : result.data) || [];
+                        return [2 /*return*/, models.find(function (m) { return m.id === model; }) || null];
                     case 2:
-                        error_2 = _b.sent();
-                        console.error('Model info error:', ((_a = error_2.response) === null || _a === void 0 ? void 0 : _a.data) || error_2.message);
+                        error_3 = _a.sent();
+                        console.error('Model info error:', error_3.message);
                         return [2 /*return*/, null];
                     case 3: return [2 /*return*/];
                 }

@@ -326,10 +326,10 @@ export class MarketIntelligence {
   private identifyThreats(marketData: MarketData): string[] {
     const threats: string[] = [];
     
-    // Check for competing VS Code extensions
+    // Check for competing Cursor / VS Code–compatible extensions
     const vscodeExtensions = marketData.topApps.filter(app => app.category === 'vscode-extension');
     if (vscodeExtensions.length > 0) {
-      threats.push(`Direct competition from ${vscodeExtensions.length} VS Code extensions`);
+      threats.push(`Direct competition from ${vscodeExtensions.length} IDE extensions (Cursor/Open VSX ecosystem)`);
     }
     
     // Check for competing model routers
@@ -400,7 +400,7 @@ export class MarketIntelligence {
     // Competitive recommendations
     const vscodeExtensions = marketData.topApps.filter(app => app.category === 'vscode-extension');
     if (vscodeExtensions.length > 0) {
-      recommendations.push('Monitor competing VS Code extensions for feature gaps');
+      recommendations.push('Monitor competing Cursor/IDE extensions for feature gaps');
     }
     
     return recommendations;

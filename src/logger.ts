@@ -50,7 +50,7 @@ export class Logger {
       this.logs = this.logs.slice(-this.maxLogSize);
     }
 
-    // Output to VS Code channel if available
+    // Output to Cursor Output channel if available
     if (this.outputChannel) {
       const levelStr = LogLevel[level];
       const logLine = `[${entry.timestamp}] ${levelStr}: ${message}`;

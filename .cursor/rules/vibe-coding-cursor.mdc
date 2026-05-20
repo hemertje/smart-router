@@ -1,0 +1,12 @@
+---
+description: Vibe coding workflow in Cursor — intent, escalation, flow
+alwaysApply: true
+---
+
+# Vibe coding (Cursor)
+
+- **Start met intent**: noem in 1 regel wat je doet — `quick fix`, `refactor`, `debug`, `design/api`, `review`. Dat helpt om het juiste model en de juiste context te kiezen.
+- **Escalatie**: begin met het snelste/goedkoopste pad; schakel pas omhoog bij blijvende compile-fouten, security, multi-file architectuur of onduidelijke stack traces.
+- **Eén taak per ronde**: kleinere vragen → sneller antwoord en minder tokens.
+- **Smart Router**: gebruik extensie-commando’s *Explain Routing*, *Open Chat Panel*, *Show Model Costs* en *Run Daily Evaluation* om routing en budget bewust te houden.
+- **Flow**: vermijd parallel twee grote Composer-taken; rond af, test, dan pas volgende stap.

@@ -14,7 +14,7 @@ const SAFETY_PROTOCOL = {
 // Safety check function
 function safetyCheck(operation, targetPath) {
   console.log(`🔒 SAFETY CHECK: ${operation} on ${targetPath}`);
-  
+
   // Check for dangerous operations
   const dangerousOps = ['rm', 'rmdir', 'del', 'delete', 'remove'];
   if (dangerousOps.some(op => operation.toLowerCase().includes(op))) {
@@ -22,18 +22,18 @@ function safetyCheck(operation, targetPath) {
     console.error('🚨 DEPLOYMENT ABORTED - Delete operations are FORBIDDEN!');
     process.exit(1);
   }
-  
+
   // Verify paths exist before operations
   if (!fs.existsSync(targetPath) && operation.includes('copy')) {
     console.error(`🚨 SAFETY ERROR: Path does not exist: ${targetPath}`);
     process.exit(1);
   }
-  
+
   return true;
 }
 
-const src = 'C:\\Dev\\smart-router-v2.0.0';
-const dst = 'C:\\Users\\Gebruiker\\.vscode\\extensions\\universal-vibe.smart-router-2.7.0';
+const src = '/Users/hemertje/Development/smart-router';
+const dst = '/Users/hemertje/.vscode/extensions/universal-vibe.smart-router-2.7.0';
 
 // Safety check before deployment
 safetyCheck('deploy', src);
@@ -49,7 +49,7 @@ function copyDir(from, to) {
     } else {
       try {
         fs.copyFileSync(s, d);
-      } catch(e) {
+      } catch (e) {
         console.warn('SKIP:', s, '-', e.message);
       }
     }

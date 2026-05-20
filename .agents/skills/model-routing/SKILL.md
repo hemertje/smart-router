@@ -6,7 +6,7 @@ metadata:
   author: smart-router
   version: "1.0"
   category: routing
-  compatibility: Smart Router VS Code Extension
+  compatibility: Smart Router Cursor Extension (VS Code–compatible)
 ---
 
 # Model Routing Specialist

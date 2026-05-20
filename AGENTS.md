@@ -7,9 +7,9 @@
 
 ---
 
-## Project: Smart Router v2.7.0
+## Project: Smart Router v2.8.0
 
-**Type:** VS Code extensie (TypeScript)
+**Type:** Cursor-extensie (TypeScript, VS Code–compatible API)
 **Doel:** Automatische AI model routing op basis van intent classificatie, zonder GitHub Copilot vereiste
 **Locatie:** `C:\Dev\smart-router-v2.0.0\`
 **GitHub:** https://github.com/universal-vibe/smart-router
@@ -22,11 +22,18 @@
 ### Skills Directory Structure
 ```
 .agents/skills/
-├── model-routing/SKILL.md     # Optimal model selection based on task complexity
-├── cost-optimization/SKILL.md  # Cost analysis and budget management strategies  
-├── context-engineering/SKILL.md # Phil Schmid's context engineering principles
-└── [future skills...]          # Extensible skill system
+├── model-routing/SKILL.md        # Optimal model selection based on task complexity
+├── cost-optimization/SKILL.md   # Cost analysis and budget management strategies  
+├── context-engineering/SKILL.md  # Phil Schmid's context engineering principles
+├── vibe-coding-cursor/SKILL.md   # Cursor workflow: intent, escalation, context discipline
+└── [future skills...]             # Extensible skill system
 ```
+
+### Cursor (IDE)
+
+- **Project rules:** `.cursor/rules/*.mdc` — altijd actief: vibe-coding workflow + context/token efficiency.
+- **Gids:** `VIBE-CODING-CURSOR.md` — principes, commando’s, prompt-voorbeelden (ook via **Smart Router: Open Vibe Coding Guide (Cursor)**).
+- **Setup:** zie `CURSOR-SETUP-GUIDE.md` voor MacBook/Cursor settings en provider-URL.
 
 ### Skills Loading System
 - **Progressive Disclosure**: Discovery (~100 tokens) → Activation (<5000 tokens) → Execution
@@ -38,6 +45,7 @@
 1. **model-routing**: Routes requests to optimal AI models based on complexity and cost
 2. **cost-optimization**: Analyzes spending patterns and implements cost-saving strategies
 3. **context-engineering**: Implements Phil Schmid's framework for magical product results
+4. **vibe-coding-cursor**: Cursor-optimized workflow — intent labels, escalation, minimal context, Smart Router habits
 
 ### Skills Manager Integration
 - **File**: `src/skillsManager.ts`
@@ -51,7 +59,7 @@
 
 ### Ontwikkeling
 - **Windsurf/Cascade** = primary development omgeving (hier)
-- **VS Code** = alleen voor extensie testen (commands uitvoeren)
+- **Cursor** = primaire runtime voor Smart Router + extensie testen (Command Palette)
 - Alle code schrijven en committen vanuit Windsurf
 
 ### Deploy workflow (na elke code wijziging)
@@ -59,11 +67,11 @@
 npx tsc -p ./
 node deploy_ext.js
 cmd /c "rmdir /s /q C:\Users\Gebruiker\.vscode\extensions\universal-vibe.smart-router-2.7.0\node_modules"
-# Dan in VS Code: Ctrl+Shift+P → Developer: Reload Window
+# Dan in Cursor: Cmd/Ctrl+Shift+P → Developer: Reload Window
 ```
 
 ### Dagelijkse monitoring
-- `DailyEvaluator` draait automatisch bij VS Code startup (1x per dag)
+- `DailyEvaluator` draait automatisch bij Cursor startup (1x per dag)
 - Checkt OpenRouter op nieuwe/verdwenen modellen
 - Update `WATCHLIST.md` en werkplan automatisch
 - Handmatig: `Ctrl+Shift+P` → **Smart Router: Run Daily Evaluation Now**
@@ -81,6 +89,8 @@ cmd /c "rmdir /s /q C:\Users\Gebruiker\.vscode\extensions\universal-vibe.smart-r
 | `src/proactiveValidator.ts` | Systeem health check bij startup |
 | `src/dailyEvaluator.ts` | Dagelijkse automatische model monitoring |
 | `src/skillsManager.ts` | 🆕 Agent Skills loading en management |
+| `.cursor/rules/*.mdc` | Cursor AI: vibe coding + context efficiency |
+| `VIBE-CODING-CURSOR.md` | Gids voor effectieve Cursor + Smart Router sessies |
 | `src/smartRouterPanel.ts` | Webview chat panel (geen Copilot nodig) |
 | `src/rooCodeBridge.ts` | Roo Code integratie |
 | `src/logger.ts` | Logger singleton — gebruik `Logger.getInstance().info()` |
@@ -112,7 +122,7 @@ cmd /c "rmdir /s /q C:\Users\Gebruiker\.vscode\extensions\universal-vibe.smart-r
 
 | Limitatie | Oorzaak | Workaround |
 |---|---|---|
-| `@smart` → "Language model unavailable" | VS Code Chat vereist GitHub Copilot | Gebruik `smart.openChat` panel |
+| `@smart` → "Language model unavailable" | Cursor Chat / LM provider niet beschikbaar zonder Copilot-achtige provider | Gebruik `smart.openChat` panel |
 | `claude-haiku-4.6` bestaat niet | Anthropic heeft geen 4.6 haiku uitgebracht | `claude-haiku-4.5` is correct |
 | Ling-2.5-1T / Ring-2.5-1T niet beschikbaar | Nog niet op OpenRouter | WATCHLIST, dagelijks gecheckt |
 
@@ -160,3 +170,9 @@ cmd /c "rmdir /s /q C:\Users\Gebruiker\.vscode\extensions\universal-vibe.smart-r
 - 🆕 **Prompt Bloat Solution**: 200→5000 tokens reduction
 - 🆕 **Three Core Skills**: model-routing, cost-optimization, context-engineering
 - 🆕 **Collaboration Ready**: External skill files voor non-developer access
+
+## Changelog (21 mrt 2026)
+
+- 🆕 **Cursor rules**: `.cursor/rules/vibe-coding-cursor.mdc`, `cursor-context-efficiency.mdc`
+- 🆕 **Skill `vibe-coding-cursor`**: workflow voor intent, escalatie en token-besparing
+- 🆕 **VIBE-CODING-CURSOR.md** + commando **Open Vibe Coding Guide (Cursor)** (`smart.openVibeCodingGuide`)

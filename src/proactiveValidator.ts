@@ -75,7 +75,7 @@ export class ProactiveValidator {
         type: 'error',
         component: 'OpenRouter API',
         message: `API key validation failed: ${error.message}`,
-        fix: 'Update OpenRouter API key in VS Code settings'
+        fix: 'Update OpenRouter API key in Cursor settings'
       });
     }
 
@@ -100,7 +100,7 @@ export class ProactiveValidator {
           type: 'warning',
           component: 'Model Availability',
           message: 'Could not fetch model list from OpenRouter (API key may not be set)',
-          fix: 'Set smartRouter.openrouterApiKey in VS Code settings'
+          fix: 'Set smartRouter.openrouterApiKey in Cursor settings'
         });
       } else {
         for (const modelId of criticalModels) {
@@ -147,7 +147,7 @@ export class ProactiveValidator {
   private async validateConfiguration(): Promise<{ valid: boolean; issues: ValidationIssue[] }> {
     const issues: ValidationIssue[] = [];
 
-    // Check VS Code settings
+    // Check Cursor settings
     const settings = vscode.workspace.getConfiguration('smartRouter');
     
     const apiKey = settings.get<string>('openrouterApiKey');
@@ -156,7 +156,7 @@ export class ProactiveValidator {
         type: 'error',
         component: 'Configuration',
         message: 'OpenRouter API key not configured',
-        fix: 'Set smartRouter.openrouterApiKey in VS Code settings'
+        fix: 'Set smartRouter.openrouterApiKey in Cursor settings'
       });
     }
 

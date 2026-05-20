@@ -58,8 +58,8 @@ export class SmartRouterPanel {
     const settings = SettingsManager.getSettings();
     const apiKey = settings.openrouterApiKey;
 
-    const intent = this._classifier.classify(userQuery);
-    const routing = this._classifier.getRouting(intent);
+    const intent = this._classifier.classifySync(userQuery);
+    const routing = this._classifier.getRoutingSync(intent);
 
     this._panel.webview.postMessage({
       command: 'routing',
@@ -72,7 +72,7 @@ export class SmartRouterPanel {
     if (!apiKey) {
       this._panel.webview.postMessage({
         command: 'response',
-        text: '⚠️ **OpenRouter API key niet geconfigureerd.**\n\nGa naar VS Code Settings → zoek op `smartRouter.openrouterApiKey` en voer je API key in.\n\n*Routing zou gebruiken: `' + routing.config.model + '` (' + routing.config.description + ')*'
+        text: '⚠️ **OpenRouter API key niet geconfigureerd.**\n\nGa naar Cursor Settings → zoek op `smartRouter.openrouterApiKey` (of Command Palette: **Smart Router: Enter OpenRouter API Key**).\n\n*Routing zou gebruiken: `' + routing.config.model + '` (' + routing.config.description + ')*'
       });
       return;
     }
@@ -80,7 +80,7 @@ export class SmartRouterPanel {
     try {
       const openrouter = new OpenRouterClient(apiKey);
       const messages = [
-        { role: 'system', content: 'You are a helpful AI assistant integrated in VS Code via Smart Router.' },
+        { role: 'system', content: 'You are a helpful AI assistant integrated in Cursor via Smart Router.' },
         { role: 'user', content: userQuery }
       ];
 
@@ -96,7 +96,7 @@ export class SmartRouterPanel {
     } catch (e: any) {
       this._panel.webview.postMessage({
         command: 'response',
-        text: `❌ **Fout:** ${e.message}\n\nControleer je OpenRouter API key in VS Code settings.`
+        text: `❌ **Fout:** ${e.message}\n\nControleer je OpenRouter API key in Cursor settings.`
       });
     }
   }
@@ -108,7 +108,7 @@ export class SmartRouterPanel {
     if (!apiKey) {
       this._panel.webview.postMessage({
         command: 'imageAnalysisComplete',
-        text: '⚠️ **OpenRouter API key niet geconfigureerd.**\n\nGa naar VS Code Settings → zoek op `smartRouter.openrouterApiKey` en voer je API key in.',
+        text: '⚠️ **OpenRouter API key niet geconfigureerd.**\n\nGa naar Cursor Settings → zoek op `smartRouter.openrouterApiKey` of gebruik **Smart Router: Enter OpenRouter API Key**.',
         timeoutId
       });
       return;
@@ -116,15 +116,15 @@ export class SmartRouterPanel {
 
     try {
       const openrouter = new OpenRouterClient(apiKey);
-      
+
       // Use multimodal model for image analysis
       const messages: OpenRouterMessage[] = [
-        { 
-          role: 'system', 
-          content: 'Je bent een behulpzame AI assistent gespecialiseerd in het analyseren van screenshots en code. Geef gedetailleerde analyse en suggesties voor verbeteringen in het Nederlands. Wees beknopt maar grondig. Antwoord altijd in het Nederlands.' 
+        {
+          role: 'system',
+          content: 'Je bent een behulpzame AI assistent gespecialiseerd in het analyseren van screenshots en code. Geef gedetailleerde analyse en suggesties voor verbeteringen in het Nederlands. Wees beknopt maar grondig. Antwoord altijd in het Nederlands.'
         },
-        { 
-          role: 'user', 
+        {
+          role: 'user',
           content: [
             { type: 'text', text: prompt || 'Analyseer deze screenshot en identificeer problemen en suggesties voor verbetering. Geef antwoord in het Nederlands.' },
             { type: 'image_url', image_url: { url: imageData } }
@@ -151,7 +151,7 @@ export class SmartRouterPanel {
       ]) as any;
 
       const responseText = result.choices?.[0]?.message?.content || 'Geen response ontvangen.';
-      
+
       this._panel.webview.postMessage({
         command: 'imageAnalysisComplete',
         text: responseText,
@@ -160,7 +160,7 @@ export class SmartRouterPanel {
     } catch (e: any) {
       this._panel.webview.postMessage({
         command: 'imageAnalysisComplete',
-        text: `❌ **Fout bij image analysis:** ${e.message}\n\nControleer je OpenRouter API key in VS Code settings.`,
+        text: `❌ **Fout bij image analysis:** ${e.message}\n\nControleer je OpenRouter API key in Cursor settings.`,
         timeoutId
       });
     }

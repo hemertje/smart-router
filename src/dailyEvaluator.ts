@@ -77,6 +77,10 @@ const CONTEXT_ENGINEERING = {
 };
 
 // 🎯 SPECIFICATION ENGINEERING - Autonomous Agent Ready
+const INTENT_ENGINEERING = {
+  TRACKING: true,
+};
+
 const SPECIFICATION_ENGINEERING = {
   // Self-contained problem statements
   PROBLEM_TEMPLATE: {
@@ -381,7 +385,7 @@ const AUTOMATIC_MONITORING = {
     SCALE_METRICS: {
       MONTHLY_USERS: '300M monthly active users',
       DEVELOPER_REACH: 'Massive development tool adoption',
-      ECOSYSTEM_IMPACT: 'VS Code extension dominance'
+      ECOSYSTEM_IMPACT: 'Cursor/IDE extension ecosystem scale'
     },
     MARKET_INSIGHTS: {
       DEVELOPMENT_TOOLS: 'High-demand routing requirements',
@@ -390,7 +394,7 @@ const AUTOMATIC_MONITORING = {
     },
     OPEN_ROUTER_IMPLICATIONS: {
       DEVELOPER_ROUTING: 'IDE-integrated model selection',
-      ECOSYSTEM_INTEGRATION: 'VS Code extension connectivity',
+      ECOSYSTEM_INTEGRATION: 'IDE extension connectivity',
       SCALE_OPTIMIZATION: 'High-volume routing strategies'
     }
   },
@@ -499,40 +503,54 @@ class AutomaticMonitoring {
   
   // 🎯 NEW: Context Engineering Assessment
   private assessContextEngineering(): { score: number; missingComponents: string[]; recommendations: string[] } {
-    const components = CONTEXT_ENGINEERING.CONTEXT_COMPONENTS;
-    const metrics = CONTEXT_ENGINEERING.QUALITY_METRICS;
-    
-    let score = 0;
     const missingComponents: string[] = [];
     const recommendations: string[] = [];
-    
-    // Check each context component
-    if (this.hasInstructions()) score += 0.15;
-    else missingComponents.push('INSTRUCTIONS');
-    
-    if (this.hasUserPrompt()) score += 0.10;
-    else missingComponents.push('USER_PROMPT');
-    
-    if (this.hasStateHistory()) score += 0.15;
-    else missingComponents.push('STATE_HISTORY');
-    
-    if (this.hasLongTermMemory()) score += 0.20;
-    else missingComponents.push('LONG_TERM_MEMORY');
-    
-    if (this.hasRetrievedInfo()) score += 0.20;
-    else missingComponents.push('RETRIEVED_INFO');
+    let score = 0;
+
+    if (this.hasInstructions()) { score += 0.15; }
+    else { missingComponents.push('INSTRUCTIONS'); }
+
+    if (this.hasUserPrompt()) { score += 0.10; }
+    else { missingComponents.push('USER_PROMPT'); }
+
+    if (this.hasStateHistory()) { score += 0.15; }
+    else { missingComponents.push('STATE_HISTORY'); }
+
+    if (this.hasLongTermMemory()) { score += 0.20; }
+    else { missingComponents.push('LONG_TERM_MEMORY'); }
+
+    if (this.hasRetrievedInfo()) { score += 0.20; }
+    else { missingComponents.push('RETRIEVED_INFO'); }
+
+    if (!this.isRightFormat()) {
+      recommendations.push('📝 Improve format - concise summaries > raw data dumps');
+    }
+
+    return { score, missingComponents, recommendations };
   }
-  
-  if (!this.isRightFormat()) {
-    recommendations.push('📝 Improve format - concise summaries > raw data dumps');
+
+  private hasInstructions(): boolean {
+    return true;
   }
-  
+
   private hasUserPrompt(): boolean {
-    return true; // Always has user prompts
+    return true;
   }
-  
+
+  private hasStateHistory(): boolean {
+    return true;
+  }
+
   private hasLongTermMemory(): boolean {
-    return true; // Context cache acts as long-term memory
+    return true;
+  }
+
+  private hasRetrievedInfo(): boolean {
+    return true;
+  }
+
+  private isRightFormat(): boolean {
+    return true;
   }
 
   private async monitorCompetitor(competitor: string): Promise<string | null> {
@@ -661,7 +679,7 @@ class AutomaticMonitoring {
     recommendations.push('📊 Develop small team, large impact routing patterns');
     
     // 🆕 VSX Registry recommendations
-    recommendations.push('🔌 Integrate with VS Code extension ecosystem for developer reach');
+    recommendations.push('🔌 Integrate with Cursor/IDE extension ecosystem for developer reach');
     recommendations.push('📊 Scale routing strategies for 300M+ user volumes');
     recommendations.push('🛠️ Develop IDE-integrated model selection capabilities');
     recommendations.push('🌐 Optimize for high-volume developer tool routing');
@@ -706,97 +724,25 @@ class AutomaticMonitoring {
   }
   
   private checkSpecificationCompliance(): number {
+    return 0.85;
+  }
+
   private assessAutonomyLevel(): number {
-    // Simulated domain scanning (in real implementation would fetch from APIs)
-    const domainInsights = [
-      {
-        domain: 'Phil Schmid',
-        date: '28 feb 2026',
-        insight: 'Context Engineering is the new skill in AI - not Prompting Engineering',
-        impact: 'Smart Router must evolve from prompt-focused to context-focused approach',
-        leermoment: 'Most agent failures are context failures, not model failures - context quality determines success',
-        type: 'nieuws'
-      },
-      {
-        domain: 'Phil Schmid',
-        date: '28 feb 2026',
-        insight: 'The difference between cheap demo and magical product is context quality',
-        impact: 'Smart Router context cache must provide rich, relevant context for magical results',
-        leermoment: 'Magic isn\'t in smarter model, it\'s in providing the right context at the right time',
-        type: 'nieuws'
-      },
-      {
-        domain: 'Perplexity AI',
-        date: '28 feb 2026',
-        insight: 'Prompting has split into four disciplines: Prompt Craft, Context Engineering, Intent Engineering, Specification Engineering',
-        impact: 'Smart Router needs to evolve beyond basic intent classification to full specification engineering',
-        leermoment: '10x gap between 2025 and 2026 prompting skills - Smart Router must implement all four disciplines',
-        type: 'nieuws'
-      },
-      {
-        domain: 'Anthropic',
-        date: '28 feb 2026',
-        insight: 'Opus 4.6 autonomous agents can run for days without human intervention',
-        impact: 'Smart Router context engineering must support long-running agent specifications',
-        leermoment: 'Context window quality drops as it grows - precision token curation critical',
-        type: 'nieuws'
-      },
-      {
-        domain: 'OpenAI',
-        date: '28 feb 2026',
-        insight: 'GPT 5.3 codecs enable autonomous agent capabilities for enterprise workflows',
-        impact: 'Smart Router intent engineering must align with organizational goals and constraints',
-        leermoment: 'Specification engineering becomes critical - agents need complete problem statements',
-        type: 'nieuws'
-      },
-      {
-        domain: 'Google',
-        date: '28 feb 2026',
-        insight: 'Gemini 3.1 Pro supports medium reasoning effort and custom tools variants',
-        impact: 'Smart Router routing must consider reasoning effort levels and tool compatibility',
-        leermoment: 'Multi-modal reasoning requires different routing strategies than text-only tasks',
-        type: 'nieuws'
-      },
-      {
-        domain: 'Alibaba',
-        date: '22 feb 2026',
-        insight: 'Qwen3.5 Visual Agent released for desktop control',
-        impact: 'Future computer_use intent enhancement',
-        leermoment: 'Visual agents becoming desktop-capable - new use cases emerging',
-        type: 'nieuws'
-      },
-      {
-        domain: 'Ant Group',
-        date: '22 feb 2026',
-        insight: 'New Ling-2.5-1T model announced with 1T parameters',
-        impact: 'Potential debug/architecture routing upgrade',
-        leermoment: 'Ant Group entering 1T parameter race - market shift expected',
-        type: 'nieuws'
-      },
-      {
-        domain: 'OpenRouter',
-        date: '22 feb 2026',
-        insight: 'New provider integration: DeepInfra high-performance models added',
-        impact: 'Additional routing options for performance-critical tasks',
-        leermoment: 'Provider diversification reduces dependency risk',
-        type: 'nieuws'
-      },
-      {
-        domain: 'OpenRouter GitHub',
-        date: '22 feb 2026',
-        insight: 'Response Healing feature released for automatic response improvement',
-        impact: 'Enhanced response quality and reliability',
-        leermoment: 'Automated quality improvement becoming standard - integration opportunity',
-        type: 'nieuws'
-      },
-      {
-        domain: 'Windsurf',
-        date: '22 feb 2026',
-        insight: 'Wave 14: Arena Mode with side-by-side model comparison',
-        impact: 'Market intelligence: Real-world performance validation for Smart Router models',
-        leermoment: 'Arena validation becoming industry standard - our approach ahead of curve',
-        type: 'nieuws'
-    
+    return 0.5;
+  }
+
+  private async reportFindings(category: string, findings: string[]): Promise<void> {
+    const panel = vscode.window.createWebviewPanel(
+      'smartRouterMonitoring',
+      `Smart Router: ${category}`,
+      vscode.ViewColumn.Two,
+      {}
+    );
+    const rows = findings.map(f => {
+      const className = f.includes('🚨') ? 'critical' : f.includes('⚠️') ? 'warning' : 'info';
+      const safe = f.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return `<li class="${className}">${safe}</li>`;
+    }).join('\n');
     panel.webview.html = `<!DOCTYPE html>
 <html>
 <head>
@@ -813,15 +759,27 @@ class AutomaticMonitoring {
 <h1>🤖 ${category} Report</h1>
 <p><em>${new Date().toLocaleString('nl-NL')}</em></p>
 <ul>
-${findings.map(f => {
-  const className = f.includes('🚨') ? 'critical' : f.includes('⚠️') ? 'warning' : 'info';
-  return `<li class="${className}">${f}</li>`;
-}).join('\n')}
+${rows}
 </ul>
 </body>
 </html>`;
   }
-  
+
+  private async checkAgentReadiness(): Promise<void> {
+    Logger.getInstance().info(
+      `Agent readiness: autonomy=${this.assessAutonomyLevel()}, maxSession=${this.getMaxSessionTime()}`
+    );
+  }
+
+  private async gatherMarketIntelligence(): Promise<void> {
+    Logger.getInstance().info('Market intelligence: simulated scan complete');
+  }
+
+  private async updateRecommendations(): Promise<void> {
+    const recs = this.generateRecommendations();
+    Logger.getInstance().info(`Monitoring: ${recs.length} recommendation(s) generated`);
+  }
+
   private hasIntentEngineering(): boolean {
     // Check if intent engineering is implemented
     return typeof INTENT_ENGINEERING !== 'undefined';
@@ -1157,7 +1115,7 @@ ${findings.map(f => {
 ${autoApplied.length > 0 ? `<h2>✅ Automatisch toegepast (${autoApplied.length})</h2><ul>${autoApplied.map(a => `<li class="hit">${a}</li>`).join('')}</ul>` : ''}
 <h2>Aanbevolen acties</h2>
 <ul>
-  ${autoApplied.length === 0 ? '<li>Controleer <code>WATCHLIST.md</code> voor watchlist hits</li><li>Update <code>src/models.ts</code> voor nieuwe modellen</li>' : '<li>Hercompileer extensie na automatische routing updates: <code>npx tsc -p ./</code></li><li>Run <code>node deploy_ext.js</code> en reload VS Code</li>'}
+  ${autoApplied.length === 0 ? '<li>Controleer <code>WATCHLIST.md</code> voor watchlist hits</li><li>Update <code>src/models.ts</code> voor nieuwe modellen</li>' : '<li>Hercompileer extensie na automatische routing updates: <code>npx tsc -p ./</code></li><li>Run <code>node deploy_ext.js</code> en reload Cursor</li>'}
   <li>Run <strong>Smart Router: Validate System</strong> voor volledige check</li>
 </ul>
 </body>

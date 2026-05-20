@@ -53,7 +53,11 @@ export class SettingsManager {
   }
 
   static async openSettings(): Promise<void> {
-    await vscode.commands.executeCommand('workbench.action.openSettings', '@id:smartRouter');
+    // Extension id must match package.json publisher + name (Cursor: Settings search @ext:...)
+    await vscode.commands.executeCommand(
+      'workbench.action.openSettings',
+      '@ext:jeroenvanhemert.smart-router'
+    );
   }
 
   static validateSettings(settings: SmartRouterSettings): { valid: boolean; errors: string[] } {

@@ -609,7 +609,15 @@ function activate(context) {
             }
         });
     }); });
-    context.subscriptions.push(showCostsCommand, showStatusCommand, clearPreferencesCommand, openSettingsCommand, explainRoutingCommand, startArenaModeCommand, showChineseModelsCommand, showContextCacheCommand, clearContextCacheCommand, analyzeImageCommand, validateSystemCommand, showHealthCommand, showCostPredictionsCommand, showPerformanceCommand);
+    var openVibeCodingGuideCommand = vscode.commands.registerCommand('smart.openVibeCodingGuide', function () {
+        var guideUri = vscode.Uri.joinPath(context.extensionUri, 'VIBE-CODING-CURSOR.md');
+        return vscode.workspace.openTextDocument(guideUri).then(function (doc) {
+            return vscode.window.showTextDocument(doc, { preview: false });
+        }).catch(function () {
+            return vscode.window.showWarningMessage('Vibe Coding guide (VIBE-CODING-CURSOR.md) not found in the extension folder. Clone the Smart Router repo or copy that file into the extension directory.');
+        });
+    });
+    context.subscriptions.push(showCostsCommand, showStatusCommand, clearPreferencesCommand, openSettingsCommand, explainRoutingCommand, startArenaModeCommand, showChineseModelsCommand, showContextCacheCommand, clearContextCacheCommand, analyzeImageCommand, validateSystemCommand, showHealthCommand, showCostPredictionsCommand, showPerformanceCommand, openVibeCodingGuideCommand);
     // Add status bar to subscriptions for cleanup
     context.subscriptions.push(statusBarManager);
     // Chat participant handler for @smart command

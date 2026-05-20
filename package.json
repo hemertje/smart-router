@@ -9,7 +9,7 @@
     "url": "https://github.com/universal-vibe/smart-router"
   },
   "engines": {
-    "vscode": "^1.74.0"
+    "vscode": "^1.105.0"
   },
   "keywords": [
     "ai",
@@ -48,44 +48,9 @@
   "activationEvents": [
     "onStartupFinished"
   ],
-  "main": "./src/extension.js",
+  "main": "./out/extension.js",
   "contributes": {
     "commands": [
-      {
-        "command": "smartRouter.startDashboard",
-        "title": " Start Smart Router Dashboard",
-        "category": "Smart Router"
-      },
-      {
-        "command": "smartRouter.runDailyCheck",
-        "title": " Run Daily Intelligence Check",
-        "category": "Smart Router"
-      },
-      {
-        "command": "smartRouter.startScheduler",
-        "title": " Start Automated Scheduler",
-        "category": "Smart Router"
-      },
-      {
-        "command": "smartRouter.stopDashboard",
-        "title": " Stop Dashboard",
-        "category": "Smart Router"
-      },
-      {
-        "command": "smartRouter.startActivityMonitor",
-        "title": " Start Activity Monitor",
-        "category": "Smart Router"
-      },
-      {
-        "command": "smartRouter.startSilentDashboard",
-        "title": " Start Silent Dashboard",
-        "category": "Smart Router"
-      },
-      {
-        "command": "smartRouter.analyzeRealData",
-        "title": " Analyze Real Data",
-        "category": "Smart Router"
-      },
       {
         "command": "smart.showCosts",
         "title": "Show Model Costs",
@@ -104,6 +69,11 @@
       {
         "command": "smart.openSettings",
         "title": "Open Settings",
+        "category": "Smart Router"
+      },
+      {
+        "command": "smart.setOpenRouterApiKey",
+        "title": "Enter OpenRouter API Key",
         "category": "Smart Router"
       },
       {
@@ -162,6 +132,11 @@
         "category": "Smart Router"
       },
       {
+        "command": "smart.openVibeCodingGuide",
+        "title": "Open Vibe Coding Guide (Cursor)",
+        "category": "Smart Router"
+      },
+      {
         "command": "smart.runDailyEval",
         "title": "Run Daily Evaluation Now",
         "category": "Smart Router"
@@ -208,7 +183,8 @@
         "smartRouter.openrouterApiKey": {
           "type": "string",
           "default": "",
-          "description": "OpenRouter API key",
+          "description": "OpenRouter API key (get one at openrouter.ai/keys). In Cursor: Command Palette → \"Smart Router: Enter OpenRouter API Key\" if Settings search finds nothing.",
+          "markdownDescription": "API key from [openrouter.ai/keys](https://openrouter.ai/keys). **Cursor:** if search does not show this, use **Command Palette** (`Cmd+Shift+P`) → **Smart Router: Enter OpenRouter API Key**, or **Open User Settings (JSON)** and set `smartRouter.openrouterApiKey`.",
           "scope": "application"
         },
         "smartRouter.defaultModel": {
@@ -315,16 +291,24 @@
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./"
+    "watch": "tsc -watch -p ./",
+    "cursor-server": "node start-cursor-smart-router.js",
+    "vsix": "vsce package",
+    "install:cursor": "bash scripts/install-cursor.sh"
   },
   "devDependencies": {
     "@types/node": "16.x",
-    "@types/vscode": "^1.109.0",
+    "@types/vscode": "~1.105.0",
+    "@vscode/vsce": "^3.2.1",
     "typescript": "^4.9.4"
   },
   "dependencies": {
     "axios": "^1.6.0",
     "chalk": "^5.6.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0",
     "cheerio": "^1.2.0",
     "jsdom": "^28.1.0",
     "node-cron": "^4.2.1",

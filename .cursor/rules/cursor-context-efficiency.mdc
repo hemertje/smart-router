@@ -1,0 +1,12 @@
+---
+description: Token- en tijdbesparing — welke context meesturen in Cursor
+alwaysApply: true
+---
+
+# Context- en tijdefficiëntie
+
+- **Alleen relevante bestanden** `@`-mentionen of open houden; geen hele repo in de chat tenzij nodig.
+- **Samenvat eerst**: bij grote features — korte bulletlijst van bestanden en constraints vóór codegeneratie.
+- **Geen dubbele info**: als iets al in een geopend bestand staat, niet opnieuw plakken in de prompt.
+- **Logs selectief**: alleen de foutregels + bestandsnaam, niet duizend regels build-log.
+- **Itereer smal**: na een wijziging eerst compileren/linten voordat je een bredere refactor vraagt — bespaart modelrondes en wachttijd.

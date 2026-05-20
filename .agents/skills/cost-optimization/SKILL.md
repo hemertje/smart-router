@@ -6,7 +6,7 @@ metadata:
   author: smart-router
   version: "1.0"
   category: optimization
-  compatibility: Smart Router VS Code Extension
+  compatibility: Smart Router Cursor Extension (VS Code–compatible)
 ---
 
 # Cost Optimization Specialist

@@ -207,7 +207,7 @@ export class RooCodeBridge {
   }
 
   /**
-   * Delegate a task to Roo Code via VS Code command API
+   * Delegate a task to Roo Code via Cursor/VS Code command API
    * Uses Roo Code's chat participant or command interface
    */
   async delegateTask(
