@@ -1,6 +1,41 @@
 import * as https from 'https';
 import { ModelConfig, Intent } from './models';
 
+// Rate limiting (inspired by free-claude-code)
+class RateLimiter {
+  private requests: Map<string, number[]> = new Map();
+  private windowMs: number;
+  private maxRequests: number;
+
+  constructor(windowMs: number = 60000, maxRequests: number = 60) {
+    this.windowMs = windowMs;
+    this.maxRequests = maxRequests;
+  }
+
+  canMakeRequest(key: string): boolean {
+    const now = Date.now();
+    const timestamps = this.requests.get(key) || [];
+
+    // Remove timestamps outside the window
+    const validTimestamps = timestamps.filter(t => now - t < this.windowMs);
+    this.requests.set(key, validTimestamps);
+
+    if (validTimestamps.length < this.maxRequests) {
+      validTimestamps.push(now);
+      return true;
+    }
+
+    return false;
+  }
+
+  getRemainingRequests(key: string): number {
+    const now = Date.now();
+    const timestamps = this.requests.get(key) || [];
+    const validTimestamps = timestamps.filter(t => now - t < this.windowMs);
+    return Math.max(0, this.maxRequests - validTimestamps.length);
+  }
+}
+
 export interface OpenRouterMessage {
   role: string;
   content: string | Array<{ type: string; text?: string; image_url?: { url: string } }>;
@@ -28,12 +63,14 @@ export interface OpenRouterResponse {
 export class OpenRouterClient {
   private apiKey: string;
   private baseUrl = 'https://openrouter.ai/api/v1';
+  private rateLimiter: RateLimiter;
 
   constructor(apiKey: string) {
     this.apiKey = apiKey;
+    this.rateLimiter = new RateLimiter(60000, 60); // 60 requests per minute
   }
 
-  private httpsRequest(method: string, path: string, body?: object, extraHeaders?: Record<string,string>): Promise<any> {
+  private httpsRequest(method: string, path: string, body?: object, extraHeaders?: Record<string, string>): Promise<any> {
     return new Promise((resolve, reject) => {
       const data = body ? JSON.stringify(body) : undefined;
       const options: https.RequestOptions = {
@@ -80,6 +117,12 @@ export class OpenRouterClient {
       stream?: boolean;
     } = {}
   ): Promise<OpenRouterResponse> {
+    // Rate limiting check (inspired by free-claude-code)
+    if (!this.rateLimiter.canMakeRequest(model)) {
+      const remaining = this.rateLimiter.getRemainingRequests(model);
+      throw new Error(`Rate limit exceeded for ${model}. Remaining requests: ${remaining}`);
+    }
+
     try {
       const result = await this.httpsRequest('POST', '/api/v1/chat/completions', {
         model,
