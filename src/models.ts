@@ -1,141 +1,174 @@
+// Bijgewerkt: 2026-05-31 — actuele OpenRouter prijzen en modellen
 export const MODEL_ROUTING = {
+  // GRATIS TIER
   simple: {
-    model: 'xiaomi/mimo-v2-flash',
+    model: 'qwen/qwen3-next-80b-a3b-instruct:free',
     cost: 0,
-    maxTokens: 4096,
-    description: 'FREE tier voor simple taken',
+    maxTokens: 262144,
+    description: 'Qwen3 Next 80B (FREE, 262K ctx) — simpele vragen',
     supportsThinking: false
   },
   code_gen: {
-    model: 'qwen/qwen3-coder-next',
+    model: 'qwen/qwen3-coder:free',
     cost: 0,
-    maxTokens: 8192,
-    description: 'Next-gen code generation - Qwen3 Coder Next (FREE upgrade from Qwen3 235B)',
-    supportsThinking: false
+    maxTokens: 1048576,
+    description: 'Qwen3 Coder (FREE, 1M ctx) — code generatie',
+    supportsThinking: true
   },
+  multimodal: {
+    model: 'qwen/qwen3-vl-32b-instruct',
+    cost: 0.10,
+    maxTokens: 262144,
+    description: 'Qwen3 VL 32B — vision + code (afbeeldingen analyseren)',
+    supportsThinking: false,
+    supportsVision: true
+  },
+
+  // GOEDKOPE TIER ($0.10–$0.50/M)
   debug: {
-    model: 'minimax/minimax-m2.5',
-    cost: 0.28,
-    maxTokens: 8192,
-    description: 'Mid tier voor debugging (upgrade M2.1→M2.5)',
-    supportsThinking: false
+    model: 'deepseek/deepseek-v4-flash',
+    cost: 0.10,
+    maxTokens: 1048576,
+    description: 'DeepSeek V4 Flash ($0.10/M, 1M ctx) — debugging',
+    supportsThinking: true
   },
   architecture: {
-    model: 'qwen/qwen3-235b-a22b',
-    cost: 0,
-    maxTokens: 8192,
-    description: 'Stap 1: Qwen3 235B snelle architectuur screening (free)',
-    supportsThinking: false
+    model: 'qwen/qwen3-235b-a22b-2507',
+    cost: 0.07,
+    maxTokens: 262144,
+    description: 'Qwen3 235B 2507 ($0.07/M) — architectuur screening',
+    supportsThinking: true
   },
   architecture_screening: {
-    model: 'qwen/qwen3-235b-a22b',
-    cost: 0,
-    maxTokens: 8192,
-    description: 'Stap 2: Qwen3 235B screening (free, glm-4-32b niet meer beschikbaar)',
-    supportsThinking: false
-  },
-  architecture_screening_alt: {
-    model: 'qwen/qwen3.5-397b-a17b',
-    cost: 0.36,
+    model: 'qwen/qwen3-235b-a22b-thinking-2507',
+    cost: 0.10,
     maxTokens: 262144,
-    description: 'Stap 2: Qwen3.5 397B flagship (60% goedkoper, 8x throughput, visual agentic)',
-    supportsThinking: false
+    description: 'Qwen3 235B Thinking 2507 ($0.10/M) — diepere analyse',
+    supportsThinking: true
+  },
+
+  // MID TIER ($0.50–$3/M)
+  architecture_screening_alt: {
+    model: 'deepseek/deepseek-v4-pro',
+    cost: 0.43,
+    maxTokens: 1048576,
+    description: 'DeepSeek V4 Pro ($0.43/M, 1M ctx) — complexe architectuur',
+    supportsThinking: true
   },
   architecture_premium: {
-    model: 'qwen/qwen3-max-thinking',
-    cost: 0,
-    maxTokens: 1000000,
-    description: 'Premium architecture reasoning - Qwen3 Max Thinking (FREE upgrade from Opus 4.6)',
+    model: 'moonshotai/kimi-k2.5',
+    cost: 0.40,
+    maxTokens: 262144,
+    description: 'Kimi K2.5 ($0.40/M, 262K ctx) — premium architectuur',
     supportsThinking: true
   },
-  // Roo Code integrated routes
-  multimodal: {
-    model: 'qwen/qwen3-vl-8b-thinking',
-    cost: 0,
-    maxTokens: 8192,
-    description: 'Multimodal thinking - Qwen3 VL 8B Thinking (FREE vision + reasoning)',
-    supportsThinking: true
-  },
+
+  // CLAUDE TIER (kwaliteit + MCP)
   roo_code_gen: {
     model: 'anthropic/claude-haiku-4.5',
-    cost: 0.8,
+    cost: 1.0,
     maxTokens: 200000,
-    description: 'Claude Haiku 4.5 via Roo Code (snel, goedkoop, gpt-5.3-codex niet beschikbaar)',
+    description: 'Claude Haiku 4.5 ($1/M) — snelle code taken',
     supportsThinking: false
   },
   roo_architect: {
     model: 'anthropic/claude-sonnet-4.6',
     cost: 3.0,
     maxTokens: 1000000,
-    description: 'Claude Sonnet 4.6 via Roo Code (architect mode, 1M context)',
-    supportsThinking: true
+    description: 'Claude Sonnet 4.6 ($3/M, 1M ctx) — architect mode',
+    supportsThinking: true,
+    supportsVision: true
   },
   roo_debug: {
-    model: 'google/gemini-2.0-flash-001',
-    cost: 0.1,
-    maxTokens: 1000000,
-    description: 'Gemini 2.0 Flash via Roo Code (fast debug, 1M tokens, gemini-3-flash niet beschikbaar)',
-    supportsThinking: false
+    model: 'google/gemini-3.1-flash-lite',
+    cost: 0.25,
+    maxTokens: 1048576,
+    description: 'Gemini 3.1 Flash Lite ($0.25/M, 1M ctx) — snelle debug',
+    supportsThinking: true,
+    supportsVision: true
   },
   roo_premium: {
-    model: 'anthropic/claude-opus-4.6',
-    cost: 15.0,
+    model: 'anthropic/claude-opus-4.8',
+    cost: 5.0,
     maxTokens: 1000000,
-    description: 'Opus 4.6 via Roo Code orchestrator (subtasks)',
-    supportsThinking: true
+    description: 'Claude Opus 4.8 ($5/M, 1M ctx) — zwaarste taken',
+    supportsThinking: true,
+    supportsVision: true
   },
-  // Multimodal routing for vision-language models
-  multimodal_legacy: {
-    model: 'qwen/qwen3-vl-32b-instruct',
-    cost: 0.45,
-    maxTokens: 32768,
-    description: 'Qwen3 Vision-Language 32B (images + text) - Legacy',
-    supportsThinking: false
-  }
 };
 
-// Arena Mode Battle Groups
+// Arena Mode Battle Groups — bijgewerkt 2026-05-31
 export const ARENA_BATTLE_GROUPS = {
   frontier: {
     name: 'Frontier',
-    models: ['anthropic/claude-opus-4.6', 'anthropic/claude-sonnet-4.6', 'anthropic/claude-opus-4.5', 'anthropic/claude-sonnet-4.5'],
-    description: 'Top reasoning modellen voor maximale intelligentie (incl. Sonnet 4.6)'
+    models: ['anthropic/claude-opus-4.8', 'anthropic/claude-sonnet-4.6', 'openai/gpt-5.4', 'x-ai/grok-4.3'],
+    description: 'Beste modellen — maximale kwaliteit'
   },
   fast: {
     name: 'Fast',
-    models: ['qwen/qwen3-235b-a22b', 'anthropic/claude-haiku-4.5', 'google/gemini-2.0-flash-001', 'qwen/qwen3-coder-next'],
-    description: 'Snelle modellen geoptimaliseerd voor snelheid'
+    models: ['qwen/qwen3-coder:free', 'anthropic/claude-haiku-4.5', 'google/gemini-3.1-flash-lite', 'deepseek/deepseek-v4-flash'],
+    description: 'Snelste modellen — laagste latency en kosten'
   },
   hybrid: {
     name: 'Hybrid',
-    models: ['anthropic/claude-sonnet-4.5', 'qwen/qwen3-235b-a22b', 'minimax/minimax-m2.5'],
-    description: 'Balans tussen snelheid en intelligentie'
+    models: ['anthropic/claude-sonnet-4.6', 'deepseek/deepseek-v4-pro', 'moonshotai/kimi-k2.5'],
+    description: 'Balans kwaliteit vs kosten'
+  },
+  coding: {
+    name: 'Coding',
+    models: ['qwen/qwen3-coder:free', 'openai/gpt-5.1-codex', 'deepseek/deepseek-v4-flash', 'anthropic/claude-sonnet-4.6'],
+    description: 'Beste coding modellen'
   }
 };
 
-// Chinese AI Modellen (beschikbaar via OpenRouter)
+// Actuele goedkoopste/gratis modellen per categorie — bijgewerkt 2026-05-31
 export const CHINESE_MODELS = {
-  qwen: {
-    model: 'qwen/qwen3.5-plus-02-15',
-    cost: 0.24,
-    maxTokens: 1000000,
-    description: 'Qwen 3.5 Plus (1M tokens, Chinese model)'
+  qwen_coder_free: {
+    model: 'qwen/qwen3-coder:free',
+    cost: 0,
+    maxTokens: 1048576,
+    description: 'Qwen3 Coder (GRATIS, 1M ctx) — beste gratis coding model'
+  },
+  qwen_next_free: {
+    model: 'qwen/qwen3-next-80b-a3b-instruct:free',
+    cost: 0,
+    maxTokens: 262144,
+    description: 'Qwen3 Next 80B (GRATIS) — algemeen gebruik'
+  },
+  kimi_free: {
+    model: 'moonshotai/kimi-k2.6:free',
+    cost: 0,
+    maxTokens: 262144,
+    description: 'Kimi K2.6 (GRATIS, 262K ctx) — sterk Chinees model'
+  },
+  glm_free: {
+    model: 'z-ai/glm-4.5-air:free',
+    cost: 0,
+    maxTokens: 131072,
+    description: 'GLM 4.5 Air (GRATIS) — Chinese AI'
   },
   minimax: {
-    model: 'minimax/minimax-m2.5',
-    cost: 0.15,
-    maxTokens: 196608,
-    description: 'MiniMax M2.5 (verbeterde AI agent tools)'
+    model: 'minimax/minimax-m2.7',
+    cost: 0.26,
+    maxTokens: 204800,
+    description: 'MiniMax M2.7 ($0.26/M, 204K ctx) — nieuwste MiniMax'
   },
-  alibaba: {
-    model: 'qwen/qwen3.5-397b-a17b',
-    cost: 0.36,
+  deepseek_fast: {
+    model: 'deepseek/deepseek-v4-flash',
+    cost: 0.10,
+    maxTokens: 1048576,
+    description: 'DeepSeek V4 Flash ($0.10/M, 1M ctx) — snel en goedkoop'
+  },
+  kimi_premium: {
+    model: 'moonshotai/kimi-k2.5',
+    cost: 0.40,
     maxTokens: 262144,
-    description: 'Qwen 3.5 397B (next-generation architectuur)'
+    description: 'Kimi K2.5 ($0.40/M) — premium Kimi'
   }
 };
 
 export type Intent = 'simple' | 'code_gen' | 'debug' | 'architecture' | 'architecture_screening' | 'architecture_screening_alt' | 'architecture_premium' | 'roo_code_gen' | 'roo_architect' | 'roo_debug' | 'roo_premium' | 'multimodal';
+export type BattleGroupName = 'frontier' | 'fast' | 'hybrid' | 'coding';
 export type BattleGroup = 'frontier' | 'fast' | 'hybrid';
 
 export interface ModelConfig {
@@ -143,7 +176,8 @@ export interface ModelConfig {
   cost: number;
   maxTokens: number;
   description: string;
-  supportsThinking?: boolean; // Thinking capability tracking (inspired by free-claude-code)
+  supportsThinking?: boolean;
+  supportsVision?: boolean;
 }
 
 export interface RoutingResult {
