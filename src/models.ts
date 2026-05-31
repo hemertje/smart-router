@@ -97,28 +97,91 @@ export const MODEL_ROUTING = {
   },
 };
 
-// Arena Mode Battle Groups — bijgewerkt 2026-05-31
+// Arena Mode Battle Groups — bijgewerkt 2026-05-31 (343 modellen geanalyseerd)
 export const ARENA_BATTLE_GROUPS = {
+  // Absolute top — beste kwaliteit, kosten geen factor
   frontier: {
     name: 'Frontier',
-    models: ['anthropic/claude-opus-4.8', 'anthropic/claude-sonnet-4.6', 'openai/gpt-5.4', 'x-ai/grok-4.3'],
-    description: 'Beste modellen — maximale kwaliteit'
+    models: [
+      'anthropic/claude-opus-4.8',      // $5/M, 1M ctx — nieuwste Opus
+      'openai/gpt-5.5',                  // $5/M, 1M ctx — beste GPT
+      'x-ai/grok-4.20',                  // $1.25/M, 2M ctx — langste context
+      'google/gemini-3.1-pro-preview',   // $2/M, 1M ctx — Gemini top
+    ],
+    description: 'Beste modellen — maximale kwaliteit, kosten geen factor'
   },
-  fast: {
-    name: 'Fast',
-    models: ['qwen/qwen3-coder:free', 'anthropic/claude-haiku-4.5', 'google/gemini-3.1-flash-lite', 'deepseek/deepseek-v4-flash'],
-    description: 'Snelste modellen — laagste latency en kosten'
+
+  // Gratis — nul kosten, verrassend sterk
+  free: {
+    name: 'Free',
+    models: [
+      'qwen/qwen3-coder:free',                        // 1M ctx — beste gratis coder
+      'qwen/qwen3-next-80b-a3b-instruct:free',        // 262K ctx — algemeen
+      'moonshotai/kimi-k2.6:free',                    // 262K ctx — Kimi gratis
+      'nvidia/nemotron-3-super-120b-a12b:free',       // 1M ctx — NVIDIA gratis
+    ],
+    description: 'Volledig gratis modellen — nul kosten'
   },
-  hybrid: {
-    name: 'Hybrid',
-    models: ['anthropic/claude-sonnet-4.6', 'deepseek/deepseek-v4-pro', 'moonshotai/kimi-k2.5'],
-    description: 'Balans kwaliteit vs kosten'
-  },
+
+  // Coding — beste modellen voor code schrijven
   coding: {
     name: 'Coding',
-    models: ['qwen/qwen3-coder:free', 'openai/gpt-5.1-codex', 'deepseek/deepseek-v4-flash', 'anthropic/claude-sonnet-4.6'],
-    description: 'Beste coding modellen'
-  }
+    models: [
+      'qwen/qwen3-coder:free',           // gratis, 1M ctx
+      'openai/gpt-5.1-codex',            // $1.25/M — codex specialist
+      'openai/gpt-5.3-codex',            // $1.75/M — nieuwere codex
+      'anthropic/claude-sonnet-4.6',     // $3/M, 1M ctx — best algemeen
+    ],
+    description: 'Beste coding modellen — code generatie en refactoring'
+  },
+
+  // Fast — snelste respons, laagste latency
+  fast: {
+    name: 'Fast',
+    models: [
+      'deepseek/deepseek-v4-flash',      // $0.10/M, 1M ctx
+      'google/gemini-3.1-flash-lite',    // $0.25/M, 1M ctx
+      'bytedance-seed/seed-1.6-flash',   // $0.07/M, 262K ctx
+      'anthropic/claude-haiku-4.5',      // $1/M — snelste Claude
+    ],
+    description: 'Snelste modellen — laagste latency en kosten'
+  },
+
+  // Hybrid — beste prijs/kwaliteit balans
+  hybrid: {
+    name: 'Hybrid',
+    models: [
+      'anthropic/claude-sonnet-4.6',     // $3/M — beste balans
+      'moonshotai/kimi-k2.5',            // $0.40/M, 262K ctx
+      'deepseek/deepseek-v4-pro',        // $0.43/M, 1M ctx
+      'openai/gpt-5.1',                  // $1.25/M, 400K ctx
+    ],
+    description: 'Beste prijs/kwaliteit verhouding'
+  },
+
+  // Redeneren — thinking modellen voor complexe problemen
+  reasoning: {
+    name: 'Reasoning',
+    models: [
+      'qwen/qwen3-235b-a22b-thinking-2507',  // $0.10/M — gratis thinking
+      'deepseek/deepseek-r1-0528',            // $0.50/M — beste R1
+      'openai/o3',                            // $2/M — OpenAI reasoning
+      'google/gemini-3.1-pro-preview',        // $2/M — Gemini reasoning
+    ],
+    description: 'Thinking/reasoning modellen voor complexe problemen'
+  },
+
+  // Vision — modellen die afbeeldingen kunnen zien
+  vision: {
+    name: 'Vision',
+    models: [
+      'qwen/qwen3-vl-32b-instruct',          // $0.10/M — beste gratis vision
+      'anthropic/claude-sonnet-4.6',          // $3/M — Claude vision
+      'google/gemini-2.5-flash',              // $0.30/M — Gemini vision
+      'openai/gpt-5.4',                       // $2.50/M — GPT vision
+    ],
+    description: 'Modellen met vision support — kunnen afbeeldingen analyseren'
+  },
 };
 
 // Actuele goedkoopste/gratis modellen per categorie — bijgewerkt 2026-05-31
@@ -168,8 +231,8 @@ export const CHINESE_MODELS = {
 };
 
 export type Intent = 'simple' | 'code_gen' | 'debug' | 'architecture' | 'architecture_screening' | 'architecture_screening_alt' | 'architecture_premium' | 'roo_code_gen' | 'roo_architect' | 'roo_debug' | 'roo_premium' | 'multimodal';
-export type BattleGroupName = 'frontier' | 'fast' | 'hybrid' | 'coding';
-export type BattleGroup = 'frontier' | 'fast' | 'hybrid';
+export type BattleGroup = 'frontier' | 'free' | 'coding' | 'fast' | 'hybrid' | 'reasoning' | 'vision';
+export type BattleGroupName = BattleGroup;
 
 export interface ModelConfig {
   model: string;
