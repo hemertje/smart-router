@@ -175,16 +175,19 @@ export class EnhancedIntentClassifier {
     const scores = {
       simple: this.calculateScore(lowerQuery, patterns.simple),
       code_gen: this.calculateScore(lowerQuery, patterns.code_gen),
+      code_gen_free: 0,
       debug: this.calculateScore(lowerQuery, patterns.debug),
       architecture: this.calculateScore(lowerQuery, patterns.architecture),
-      architecture_screening: 0, // Not used in direct classification
-      architecture_screening_alt: 0, // Not used in direct classification
-      architecture_premium: 0,    // Not used in direct classification
-      roo_code_gen: 0,            // Roo Code delegation routes
+      architecture_screening: 0,
+      architecture_screening_alt: 0,
+      architecture_screening_legacy: 0,
+      architecture_premium: 0,
+      roo_code_gen: 0,
       roo_architect: 0,
       roo_debug: 0,
       roo_premium: 0,
-      multimodal: 0              // Vision-language models
+      multimodal: 0,
+      multimodal_legacy: 0,
     };
 
     // Find best intent
