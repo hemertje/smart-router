@@ -1,0 +1,79 @@
+{
+  "model": "openrouter/auto",
+  "plugins": [
+    {
+      "id": "auto-router",
+      "allowed_models": [
+        "xiaomi/mimo-v2-flash",
+        "qwen/qwen3-coder-next",
+        "qwen/qwen3-235b-a22b",
+        "qwen/qwen3-max-thinking",
+        "qwen/qwen3-vl-8b-thinking",
+        "qwen/qwen3.5-397b-a17b",
+        "google/gemini-2.0-flash-001",
+        "anthropic/claude-haiku-4.5",
+        "minimax/minimax-m2.5"
+      ],
+      "cost_quality_tradeoff": 5,
+      "routing_strategy": "cost_first",
+      "intent_routing": {
+        "simple": {
+          "primary": "xiaomi/mimo-v2-flash",
+          "fallback": ["qwen/qwen3-235b-a22b"],
+          "max_tokens": 4096,
+          "cost_per_million": 0
+        },
+        "code_gen": {
+          "primary": "qwen/qwen3-coder-next",
+          "fallback": ["qwen/qwen3-235b-a22b", "anthropic/claude-haiku-4.5"],
+          "max_tokens": 8192,
+          "cost_per_million": 0
+        },
+        "debug": {
+          "primary": "google/gemini-2.0-flash-001",
+          "fallback": ["minimax/minimax-m2.5", "qwen/qwen3-235b-a22b"],
+          "max_tokens": 8192,
+          "cost_per_million": 0.10
+        },
+        "architecture": {
+          "primary": "qwen/qwen3-235b-a22b",
+          "fallback": ["qwen/qwen3.5-397b-a17b"],
+          "max_tokens": 8192,
+          "cost_per_million": 0
+        },
+        "architecture_premium": {
+          "primary": "qwen/qwen3-max-thinking",
+          "fallback": ["qwen/qwen3.5-397b-a17b", "anthropic/claude-sonnet-4.6"],
+          "max_tokens": 1000000,
+          "cost_per_million": 0
+        },
+        "multimodal": {
+          "primary": "qwen/qwen3-vl-8b-thinking",
+          "fallback": ["qwen/qwen3-vl-32b-instruct"],
+          "max_tokens": 8192,
+          "cost_per_million": 0
+        },
+        "reasoning": {
+          "primary": "qwen/qwen3-max-thinking",
+          "fallback": ["qwen/qwen3.5-397b-a17b", "anthropic/claude-sonnet-4.6"],
+          "max_tokens": 1000000,
+          "cost_per_million": 0
+        }
+      }
+    }
+  ],
+  "fallback_models": {
+    "high_quality": [
+      "anthropic/claude-sonnet-4.6",
+      "anthropic/claude-opus-4.6"
+    ],
+    "balanced": [
+      "qwen/qwen3.5-397b-a17b",
+      "minimax/minimax-m2.5"
+    ],
+    "fast": [
+      "google/gemini-2.0-flash-001",
+      "anthropic/claude-haiku-4.5"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+---
+description: Automatische model routing op basis van taaktype
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# Automatische Model Routing
+
+Kies automatisch het juiste model op basis van de taak. Wissel NOOIT handmatig — dit gebeurt automatisch.
+
+## Routing regels
+
+### Simpele vragen / uitleg
+- Model: `qwen/qwen3-next-80b-a3b-instruct:free` via OpenRouter
+- Wanneer: korte vragen, uitleg, definities
+
+### Code generatie
+- Model: `qwen/qwen3-coder:free` via OpenRouter  
+- Wanneer: nieuwe code schrijven, functies, classes, scripts
+
+### Debugging
+- Model: `deepseek/deepseek-v4-flash` ($0.10/M) via OpenRouter
+- Wanneer: errors, "werkt niet", fixes, troubleshooting
+
+### Architectuur / planning
+- Model: `qwen/qwen3-235b-a22b-thinking-2507` ($0.10/M) via OpenRouter
+- Wanneer: ontwerp, structuur, aanpak, "hoe moet ik", best practices
+
+### Vision / screenshots
+- Model: `anthropic/claude-sonnet-4.6` ($3/M)
+- Wanneer: afbeeldingen, screenshots, UI analyse
+
+### Zware taken / lange context
+- Model: `anthropic/claude-opus-4.8` ($5/M)
+- Wanneer: grote codebases, complexe refactors, subtaken
+
+## OpenRouter API endpoint
+Gebruik `https://openrouter.ai/api/v1` met key uit omgeving.

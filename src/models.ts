@@ -1,4 +1,5 @@
-// Bijgewerkt: 2026-05-31 — actuele OpenRouter prijzen en modellen
+// Bijgewerkt: 2026-06-24 — OpenRouter modellen geverifieerd (343+ modellen)
+
 export const MODEL_ROUTING = {
   // GRATIS TIER
   simple: {
@@ -6,70 +7,92 @@ export const MODEL_ROUTING = {
     cost: 0,
     maxTokens: 262144,
     description: 'Qwen3 Next 80B (FREE, 262K ctx) — simpele vragen',
-    supportsThinking: false
+    supportsThinking: false,
   },
   code_gen: {
+    model: 'qwen/qwen3-coder-next',
+    cost: 0.11,
+    maxTokens: 262144,
+    description: 'Qwen3 Coder Next ($0.11/M) — watchlist code generation',
+    supportsThinking: true,
+  },
+  code_gen_free: {
     model: 'qwen/qwen3-coder:free',
     cost: 0,
     maxTokens: 1048576,
-    description: 'Qwen3 Coder (FREE, 1M ctx) — code generatie',
-    supportsThinking: true
+    description: 'Qwen3 Coder (FREE, 1M ctx) — fallback code generatie',
+    supportsThinking: true,
   },
   multimodal: {
+    model: 'qwen/qwen3-vl-8b-thinking',
+    cost: 0.12,
+    maxTokens: 256000,
+    description: 'Qwen3 VL 8B Thinking — vision + reasoning (watchlist)',
+    supportsThinking: true,
+    supportsVision: true,
+  },
+  multimodal_legacy: {
     model: 'qwen/qwen3-vl-32b-instruct',
     cost: 0.10,
     maxTokens: 262144,
-    description: 'Qwen3 VL 32B — vision + code (afbeeldingen analyseren)',
+    description: 'Qwen3 VL 32B — vision fallback',
     supportsThinking: false,
-    supportsVision: true
+    supportsVision: true,
   },
 
-  // GOEDKOPE TIER ($0.10–$0.50/M)
+  // GOEDKOPE TIER
   debug: {
     model: 'deepseek/deepseek-v4-flash',
     cost: 0.10,
     maxTokens: 1048576,
     description: 'DeepSeek V4 Flash ($0.10/M, 1M ctx) — debugging',
-    supportsThinking: true
+    supportsThinking: true,
   },
   architecture: {
     model: 'qwen/qwen3-235b-a22b-2507',
-    cost: 0.07,
+    cost: 0.09,
     maxTokens: 262144,
-    description: 'Qwen3 235B 2507 ($0.07/M) — architectuur screening',
-    supportsThinking: true
+    description: 'Qwen3 235B 2507 ($0.09/M) — architectuur screening',
+    supportsThinking: true,
   },
   architecture_screening: {
     model: 'qwen/qwen3-235b-a22b-thinking-2507',
     cost: 0.10,
     maxTokens: 262144,
     description: 'Qwen3 235B Thinking 2507 ($0.10/M) — diepere analyse',
-    supportsThinking: true
+    supportsThinking: true,
   },
 
-  // MID TIER ($0.50–$3/M)
+  // MID TIER
   architecture_screening_alt: {
-    model: 'deepseek/deepseek-v4-pro',
-    cost: 0.43,
-    maxTokens: 1048576,
-    description: 'DeepSeek V4 Pro ($0.43/M, 1M ctx) — complexe architectuur',
-    supportsThinking: true
+    model: 'qwen/qwen3.7-max',
+    cost: 1.25,
+    maxTokens: 1000000,
+    description: 'Qwen3.7 Max ($1.25/M, 1M ctx) — premium screening',
+    supportsThinking: true,
+  },
+  architecture_screening_legacy: {
+    model: 'qwen/qwen3.5-397b-a17b',
+    cost: 0.39,
+    maxTokens: 256000,
+    description: 'Qwen3.5 397B ($0.39/M) — legacy visual agentic',
+    supportsThinking: true,
   },
   architecture_premium: {
-    model: 'moonshotai/kimi-k2.5',
-    cost: 0.40,
+    model: 'qwen/qwen3-max-thinking',
+    cost: 0.78,
     maxTokens: 262144,
-    description: 'Kimi K2.5 ($0.40/M, 262K ctx) — premium architectuur',
-    supportsThinking: true
+    description: 'Qwen3 Max Thinking ($0.78/M) — premium reasoning (watchlist)',
+    supportsThinking: true,
   },
 
-  // CLAUDE TIER (kwaliteit + MCP)
+  // CLAUDE / GEMINI TIER (Roo Code)
   roo_code_gen: {
     model: 'anthropic/claude-haiku-4.5',
     cost: 1.0,
     maxTokens: 200000,
     description: 'Claude Haiku 4.5 ($1/M) — snelle code taken',
-    supportsThinking: false
+    supportsThinking: false,
   },
   roo_architect: {
     model: 'anthropic/claude-sonnet-4.6',
@@ -77,15 +100,15 @@ export const MODEL_ROUTING = {
     maxTokens: 1000000,
     description: 'Claude Sonnet 4.6 ($3/M, 1M ctx) — architect mode',
     supportsThinking: true,
-    supportsVision: true
+    supportsVision: true,
   },
   roo_debug: {
-    model: 'google/gemini-3.1-flash-lite',
-    cost: 0.25,
+    model: 'google/gemini-2.5-flash-lite',
+    cost: 0.10,
     maxTokens: 1048576,
-    description: 'Gemini 3.1 Flash Lite ($0.25/M, 1M ctx) — snelle debug',
+    description: 'Gemini 2.5 Flash Lite ($0.10/M, 1M ctx) — snelle debug',
     supportsThinking: true,
-    supportsVision: true
+    supportsVision: true,
   },
   roo_premium: {
     model: 'anthropic/claude-opus-4.8',
@@ -93,146 +116,148 @@ export const MODEL_ROUTING = {
     maxTokens: 1000000,
     description: 'Claude Opus 4.8 ($5/M, 1M ctx) — zwaarste taken',
     supportsThinking: true,
-    supportsVision: true
+    supportsVision: true,
   },
 };
 
-// Arena Mode Battle Groups — bijgewerkt 2026-05-31 (343 modellen geanalyseerd)
 export const ARENA_BATTLE_GROUPS = {
-  // Absolute top — beste kwaliteit, kosten geen factor
   frontier: {
     name: 'Frontier',
     models: [
-      'anthropic/claude-opus-4.8',      // $5/M, 1M ctx — nieuwste Opus
-      'openai/gpt-5.5',                  // $5/M, 1M ctx — beste GPT
-      'x-ai/grok-4.20',                  // $1.25/M, 2M ctx — langste context
-      'google/gemini-3.1-pro-preview',   // $2/M, 1M ctx — Gemini top
+      'anthropic/claude-opus-4.8',
+      'anthropic/claude-sonnet-4.6',
+      'openai/gpt-5.5',
+      'google/gemini-3.1-pro-preview',
     ],
-    description: 'Beste modellen — maximale kwaliteit, kosten geen factor'
+    description: 'Beste modellen — maximale kwaliteit',
   },
-
-  // Gratis — nul kosten, verrassend sterk
   free: {
     name: 'Free',
     models: [
-      'qwen/qwen3-coder:free',                        // 1M ctx — beste gratis coder
-      'qwen/qwen3-next-80b-a3b-instruct:free',        // 262K ctx — algemeen
-      'moonshotai/kimi-k2.6:free',                    // 262K ctx — Kimi gratis
-      'nvidia/nemotron-3-super-120b-a12b:free',       // 1M ctx — NVIDIA gratis
+      'qwen/qwen3-coder:free',
+      'qwen/qwen3-next-80b-a3b-instruct:free',
+      'nvidia/nemotron-3-super-120b-a12b:free',
+      'qwen/qwen3-235b-a22b',
     ],
-    description: 'Volledig gratis modellen — nul kosten'
+    description: 'Volledig gratis modellen',
   },
-
-  // Coding — beste modellen voor code schrijven
   coding: {
     name: 'Coding',
     models: [
-      'qwen/qwen3-coder:free',           // gratis, 1M ctx
-      'openai/gpt-5.1-codex',            // $1.25/M — codex specialist
-      'openai/gpt-5.3-codex',            // $1.75/M — nieuwere codex
-      'anthropic/claude-sonnet-4.6',     // $3/M, 1M ctx — best algemeen
+      'qwen/qwen3-coder-next',
+      'qwen/qwen3-coder:free',
+      'openai/gpt-5.3-codex',
+      'anthropic/claude-sonnet-4.6',
     ],
-    description: 'Beste coding modellen — code generatie en refactoring'
+    description: 'Beste coding modellen',
   },
-
-  // Fast — snelste respons, laagste latency
   fast: {
     name: 'Fast',
     models: [
-      'deepseek/deepseek-v4-flash',      // $0.10/M, 1M ctx
-      'google/gemini-3.1-flash-lite',    // $0.25/M, 1M ctx
-      'bytedance-seed/seed-1.6-flash',   // $0.07/M, 262K ctx
-      'anthropic/claude-haiku-4.5',      // $1/M — snelste Claude
+      'deepseek/deepseek-v4-flash',
+      'google/gemini-2.5-flash-lite',
+      'xiaomi/mimo-v2.5',
+      'anthropic/claude-haiku-4.5',
     ],
-    description: 'Snelste modellen — laagste latency en kosten'
+    description: 'Snelste modellen — laagste latency',
   },
-
-  // Hybrid — beste prijs/kwaliteit balans
   hybrid: {
     name: 'Hybrid',
     models: [
-      'anthropic/claude-sonnet-4.6',     // $3/M — beste balans
-      'moonshotai/kimi-k2.5',            // $0.40/M, 262K ctx
-      'deepseek/deepseek-v4-pro',        // $0.43/M, 1M ctx
-      'openai/gpt-5.1',                  // $1.25/M, 400K ctx
+      'anthropic/claude-sonnet-4.6',
+      'qwen/qwen3.7-plus',
+      'deepseek/deepseek-v4-pro',
+      'openai/gpt-5.1',
     ],
-    description: 'Beste prijs/kwaliteit verhouding'
+    description: 'Beste prijs/kwaliteit balans',
   },
-
-  // Redeneren — thinking modellen voor complexe problemen
   reasoning: {
     name: 'Reasoning',
     models: [
-      'qwen/qwen3-235b-a22b-thinking-2507',  // $0.10/M — gratis thinking
-      'deepseek/deepseek-r1-0528',            // $0.50/M — beste R1
-      'openai/o3',                            // $2/M — OpenAI reasoning
-      'google/gemini-3.1-pro-preview',        // $2/M — Gemini reasoning
+      'qwen/qwen3-max-thinking',
+      'qwen/qwen3-235b-a22b-thinking-2507',
+      'deepseek/deepseek-r1-0528',
+      'openai/o3',
     ],
-    description: 'Thinking/reasoning modellen voor complexe problemen'
+    description: 'Thinking modellen voor complexe problemen',
   },
-
-  // Vision — modellen die afbeeldingen kunnen zien
   vision: {
     name: 'Vision',
     models: [
-      'qwen/qwen3-vl-32b-instruct',          // $0.10/M — beste gratis vision
-      'anthropic/claude-sonnet-4.6',          // $3/M — Claude vision
-      'google/gemini-2.5-flash',              // $0.30/M — Gemini vision
-      'openai/gpt-5.4',                       // $2.50/M — GPT vision
+      'qwen/qwen3-vl-8b-thinking',
+      'qwen/qwen3-vl-32b-instruct',
+      'anthropic/claude-sonnet-4.6',
+      'google/gemini-2.5-flash',
     ],
-    description: 'Modellen met vision support — kunnen afbeeldingen analyseren'
+    description: 'Vision modellen — afbeeldingen analyseren',
   },
 };
 
-// Actuele goedkoopste/gratis modellen per categorie — bijgewerkt 2026-05-31
 export const CHINESE_MODELS = {
   qwen_coder_free: {
     model: 'qwen/qwen3-coder:free',
     cost: 0,
     maxTokens: 1048576,
-    description: 'Qwen3 Coder (GRATIS, 1M ctx) — beste gratis coding model'
+    description: 'Qwen3 Coder (GRATIS, 1M ctx)',
+  },
+  qwen_coder_next: {
+    model: 'qwen/qwen3-coder-next',
+    cost: 0.11,
+    maxTokens: 262144,
+    description: 'Qwen3 Coder Next ($0.11/M)',
   },
   qwen_next_free: {
     model: 'qwen/qwen3-next-80b-a3b-instruct:free',
     cost: 0,
     maxTokens: 262144,
-    description: 'Qwen3 Next 80B (GRATIS) — algemeen gebruik'
+    description: 'Qwen3 Next 80B (GRATIS)',
   },
-  kimi_free: {
-    model: 'moonshotai/kimi-k2.6:free',
-    cost: 0,
-    maxTokens: 262144,
-    description: 'Kimi K2.6 (GRATIS, 262K ctx) — sterk Chinees model'
+  qwen37_plus: {
+    model: 'qwen/qwen3.7-plus',
+    cost: 0.32,
+    maxTokens: 1000000,
+    description: 'Qwen3.7 Plus ($0.32/M, 1M ctx)',
   },
-  glm_free: {
-    model: 'z-ai/glm-4.5-air:free',
-    cost: 0,
-    maxTokens: 131072,
-    description: 'GLM 4.5 Air (GRATIS) — Chinese AI'
+  qwen37_max: {
+    model: 'qwen/qwen3.7-max',
+    cost: 1.25,
+    maxTokens: 1000000,
+    description: 'Qwen3.7 Max ($1.25/M)',
+  },
+  qwen35_plus_dated: {
+    model: 'qwen/qwen3.5-plus-20260420',
+    cost: 0.30,
+    maxTokens: 1000000,
+    description: 'Qwen3.5 Plus 2026-04-20 ($0.30/M)',
   },
   minimax: {
     model: 'minimax/minimax-m2.7',
     cost: 0.26,
     maxTokens: 204800,
-    description: 'MiniMax M2.7 ($0.26/M, 204K ctx) — nieuwste MiniMax'
+    description: 'MiniMax M2.7 ($0.26/M)',
   },
   deepseek_fast: {
     model: 'deepseek/deepseek-v4-flash',
     cost: 0.10,
     maxTokens: 1048576,
-    description: 'DeepSeek V4 Flash ($0.10/M, 1M ctx) — snel en goedkoop'
+    description: 'DeepSeek V4 Flash ($0.10/M)',
+  },
+  mimo: {
+    model: 'xiaomi/mimo-v2.5',
+    cost: 0.11,
+    maxTokens: 1048576,
+    description: 'Xiaomi Mimo v2.5 ($0.11/M, 1M ctx)',
   },
   kimi_premium: {
     model: 'moonshotai/kimi-k2.5',
     cost: 0.40,
     maxTokens: 262144,
-    description: 'Kimi K2.5 ($0.40/M) — premium Kimi'
-  }
+    description: 'Kimi K2.5 ($0.40/M)',
+  },
 };
 
-export type Intent = 'simple' | 'code_gen' | 'debug' | 'architecture' | 'architecture_screening' | 'architecture_screening_alt' | 'architecture_premium' | 'roo_code_gen' | 'roo_architect' | 'roo_debug' | 'roo_premium' | 'multimodal';
-export type BattleGroup = 'frontier' | 'free' | 'coding' | 'fast' | 'hybrid' | 'reasoning' | 'vision';
-export type BattleGroupName = BattleGroup;
+export type Intent = keyof typeof MODEL_ROUTING;
+export type BattleGroup = keyof typeof ARENA_BATTLE_GROUPS;
 
 export interface ModelConfig {
   model: string;

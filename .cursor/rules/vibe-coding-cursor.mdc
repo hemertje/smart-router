@@ -1,12 +1,47 @@
 ---
-description: Vibe coding workflow in Cursor — intent, escalation, flow
+description: Vibe coding workflow in Cursor — intent, escalation, flow, memory
 alwaysApply: true
 ---
 
 # Vibe coding (Cursor)
 
-- **Start met intent**: noem in 1 regel wat je doet — `quick fix`, `refactor`, `debug`, `design/api`, `review`. Dat helpt om het juiste model en de juiste context te kiezen.
-- **Escalatie**: begin met het snelste/goedkoopste pad; schakel pas omhoog bij blijvende compile-fouten, security, multi-file architectuur of onduidelijke stack traces.
-- **Eén taak per ronde**: kleinere vragen → sneller antwoord en minder tokens.
-- **Smart Router**: gebruik extensie-commando’s *Explain Routing*, *Open Chat Panel*, *Show Model Costs* en *Run Daily Evaluation* om routing en budget bewust te houden.
-- **Flow**: vermijd parallel twee grote Composer-taken; rond af, test, dan pas volgende stap.
+## Geheugen — verplicht, niet optioneel
+
+**Scope:** gebruik **niet** overal `global`. Bepaal uit de workspace/git-root mapnaam:
+
+- `repo:<mapnaam>` — bijv. `repo:Fresh-R-Home-Assistant`, `repo:DAO_Zendure`
+- `global` — alleen voor cross-project tooling (MCP, Cursor rules, geen app-code)
+
+### Bij elke chat START:
+1. Bepaal `repoScope` = `repo:` + basename van git-root (of workspace-map)
+2. Roep `memory_search` aan (MCP: `ai-devkit-memory`) met de kern van de vraag en **`scope: repoScope`**
+3. Alleen als weinig/niks relevant: tweede `memory_search` met **`scope: global`** (zelfde query)
+4. Verwerk gevonden context stil — noem het niet expliciet tenzij het direct relevant is
+
+### Bij elke chat EINDE (als er iets substantieels gebeurd is):
+Sla op via `memory_store` met **`scope: repoScope`** (zelfde repo als hierboven). Gebruik de juiste tag:
+
+| Situatie | Tags |
+|----------|------|
+| Feature gebouwd of beslissing genomen | `session,auto` |
+| Fout gevonden + opgelost | `lesson,bug` |
+| Iets wat NIET werkt in deze stack | `lesson,gotcha` |
+| Herbruikbaar patroon of snippet | `pattern,reusable` |
+
+`global` alleen bij expliciet cross-repo onderwerp (bijv. ai-devkit, vibe-coding setup).
+
+### Bij fouten en correcties — zelflerend gedrag:
+- Als iets **niet werkte** en je corrigeert het: sla de fout + oplossing op als lesson in **repo-scope**
+  - Titel: `[LESSON] Wat er fout ging — korte beschrijving`
+  - Content: probleem, waarom het fout ging, correcte oplossing, wat te vermijden
+- Als de gebruiker je corrigeert: sla het patroon direct op
+- Bij volgende sessie vindt `memory_search` in **dezelfde repo-scope** deze lessons vóórdat de fout opnieuw gemaakt wordt
+
+**Voorbeeldtitel lesson:** `[LESSON] Node.js ESM — geen require(), gebruik import()`
+
+## Werkstijl
+- **Start met intent**: `quick fix` · `refactor` · `debug` · `design/api` · `review`
+- **Escalatie**: begin goedkoop/snel; schakel omhoog bij compile-fouten, security, multi-file architectuur
+- **Eén taak per ronde**: kleinere vragen → sneller antwoord, minder tokens
+- **Smart Router**: gebruik *Explain Routing*, *Show Model Costs*, *Run Daily Evaluation*
+- **Flow**: één grote Composer-taak tegelijk; afronden → testen → dan pas volgende stap

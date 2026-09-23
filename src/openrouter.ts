@@ -115,6 +115,7 @@ export class OpenRouterClient {
       max_tokens?: number;
       temperature?: number;
       stream?: boolean;
+      response_format?: { type: 'json_object' | 'text' };
     } = {}
   ): Promise<OpenRouterResponse> {
     // Rate limiting check (inspired by free-claude-code)
@@ -124,13 +125,19 @@ export class OpenRouterClient {
     }
 
     try {
-      const result = await this.httpsRequest('POST', '/api/v1/chat/completions', {
+      const requestBody: any = {
         model,
         messages,
         max_tokens: options.max_tokens || 4096,
         temperature: options.temperature || 0.7,
         stream: options.stream || false,
-      });
+      };
+
+      if (options.response_format) {
+        requestBody.response_format = options.response_format;
+      }
+
+      const result = await this.httpsRequest('POST', '/api/v1/chat/completions', requestBody);
       return result as OpenRouterResponse;
     } catch (error: any) {
       throw new Error(`OpenRouter API error: ${error.message}`);
