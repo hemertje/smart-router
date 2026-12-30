@@ -1,3 +1,10 @@
+> **Archief — 30-12-2026.** Deze repo is de voorloper van de huidige vibe-omgeving en wordt niet meer
+> gebruikt. De router draait nu als `~/.litellm/vibe_router.py` (poort 4000) met LiteLLM
+> (`~/.litellm/config.yaml`, poort 4002); de afspraken staan in
+> `cursor-vibe/config/rules/afspraken-canoniek.mdc`. De VS Code-extensie is niet meer geïnstalleerd.
+
+---
+
 # 🌟 Smart Router v3.0.0 - Ultimate Vibe Coding Revolution
 
 **🎸 De meest revolutionaire, creatieve, magische development experience ter wereld - waar ideeën direct realiteit worden!**
